@@ -1,0 +1,162 @@
+library(tidyverse)
+
+# 1 Load the NEW income share file
+df <- read_delim(
+  "/Users/rongxuanmah/Downloads/WID_Data_Metadata 6/WID_Metadata_24112025-013658.csv",
+  delim = ";",
+  skip = 10,
+  col_names = FALSE,
+  trim_ws = TRUE
+)
+
+# 2 Rename columns
+#   Column 1 = percentile (p90p100)
+#   Column 2 = year
+#   Column 3 = Brazil
+#   Column 4 = LatinAmerica
+colnames(df) <- c("percentile", "year", "Brazil", "LatinAmerica")
+
+# 3 Convert to long format for ggplot
+df_long <- df %>%
+  pivot_longer(
+    cols = c(Brazil, LatinAmerica),
+    names_to = "region",
+    values_to = "share"
+  ) %>%
+  mutate(
+    region = recode(
+      region,
+      LatinAmerica = "Latin America",
+      Brazil = "Brazil"
+    )
+  )
+
+# 4 Plot similar style to the wealth inequality graph
+ggplot(df_long, aes(x = year, y = share, colour = region)) +
+  geom_line(size = 1) +
+  scale_y_continuous(
+    limits = c(0, 1),
+    breaks = seq(0, 1, by = 0.25)   # 0, 0.25, 0.50, 0.75, 1.00
+  ) +
+  theme_minimal(base_size = 14) +
+  labs(
+    title = "Income Share Held by Top 10%: Brazil vs Latin America",
+    x = "Year",
+    y = "Share of National Income",
+    colour = "Country/Region"
+  )
+
+library(tidyverse)
+
+df <- read_delim(
+  "/Users/rongxuanmah/Downloads/WID_Data_Metadata 7/WID_Metadata_24112025-015002.csv",
+  delim = ";",
+  skip = 10,
+  col_names = FALSE,
+  trim_ws = TRUE
+)
+
+colnames(df) <- c("percentile", "year", "Spain", "Europe")
+
+df_long <- df %>%
+  pivot_longer(
+    cols = c(Spain, Europe),
+    names_to = "region",
+    values_to = "share"
+  ) %>%
+  mutate(
+    region = recode(region,
+                    Spain = "Spain",
+                    Europe = "Europe")
+  )
+
+ggplot(df_long, aes(x = year, y = share, colour = region)) +
+  geom_line(size = 1) +
+  scale_y_continuous(
+    limits = c(0, 1),
+    breaks = seq(0, 1, by = 0.25)
+  ) +
+  theme_minimal(base_size = 14) +
+  labs(
+    title  = "Income Share Held By Top 10%: Spain vs Europe",
+    x      = "Year",
+    y      = "Share of National Income Held By Top 10%",
+    colour = "Country/Region"
+  )
+
+library(tidyverse)
+
+# 1 Load your new file
+df <- read_delim(
+  "/Users/rongxuanmah/Downloads/WID_Data_Metadata 3/WID_Metadata_24112025-010529.csv",
+  delim = ";",
+  skip = 10,
+  col_names = FALSE,
+  trim_ws = TRUE
+)
+
+# 2 Rename columns
+colnames(df) <- c("percentile", "year", "Europe", "Spain")
+
+# 3 Long format for plotting
+df_long <- df %>%
+  pivot_longer(
+    cols = c(Europe, Spain),
+    names_to = "country",
+    values_to = "share"
+  )
+
+# 4 Plot with thinner lines + straightened y-scale (0 to 1)
+ggplot(df_long, aes(x = year, y = share, colour = country)) +
+  geom_line(size = 0.7) +        # thinner lines
+  scale_y_continuous(limits = c(0, 1)) +   # straightens the trend
+  theme_minimal(base_size = 14) +
+  labs(
+    title = "Top 10% Share of National Wealth: Europe vs Spain",
+    x = "Year",
+    y = "Share of National Wealth Held By Top 10%",
+    colour = "Country"
+  )
+
+library(tidyverse)
+
+# 1 Load the data (Brazil vs Latin America file)
+df <- read_delim(
+  "/Users/rongxuanmah/Downloads/WID_Data_Metadata 4/WID_Metadata_24112025-012535.csv",
+  delim = ";",
+  skip = 10,
+  col_names = FALSE,
+  trim_ws = TRUE
+)
+
+# 2 Rename columns
+colnames(df) <- c("percentile", "year", "LatinAmerica", "Brazil")
+
+# 3 Long format for ggplot
+df_long <- df %>%
+  pivot_longer(
+    cols = c(LatinAmerica, Brazil),
+    names_to = "region",
+    values_to = "share"
+  ) %>%
+  mutate(
+    region = recode(region,
+                    LatinAmerica = "Latin America",
+                    Brazil = "Brazil")
+  )
+
+# 4 Plot: WEALTH version
+ggplot(df_long, aes(x = year, y = share, colour = region)) +
+  geom_line(size = 1) +
+  scale_y_continuous(
+    limits = c(0, 1),
+    breaks = seq(0, 1, by = 0.25)
+  ) +
+  theme_minimal(base_size = 14) +
+  labs(
+    title  = "Top 10% Share of *Wealth*: Brazil vs Latin America",
+    x      = "Year",
+    y      = "Share of Wealth",
+    colour = "Country/Region"
+  )
+
