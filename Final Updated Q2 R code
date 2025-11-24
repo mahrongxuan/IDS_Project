@@ -1,0 +1,176 @@
+library(tidyverse)
+
+# 1 Load the data
+df <- read_delim(
+  "/Users/rongxuanmah/Downloads/WID_Data_Metadata 14/WID_Metadata_24112025-051114.csv",
+  delim = ";",
+  skip = 10,
+  col_names = c("indicator", "year", "spain", "europe"),
+  trim_ws = TRUE
+)
+
+# 2 Convert year to integer
+df <- df %>%
+  mutate(year = as.integer(year))
+
+# 3 Reshape data for ggplot
+df_long <- df %>%
+  select(year, spain, europe) %>%
+  pivot_longer(
+    cols = c(spain, europe),
+    names_to = "region",
+    values_to = "value"
+  ) %>%
+  mutate(
+    region = recode(region,
+                    "spain" = "Spain",
+                    "europe" = "Europe")
+  )
+
+# 4 Plot (dots + connected lines)
+ggplot(df_long, aes(x = year, y = value, color = region)) +
+  geom_point(size = 2) +
+  geom_line() +
+  scale_color_manual(
+    values = c("Spain" = "red", "Europe" = "blue")
+  ) +
+  labs(
+    title = "Spain and Europe Income Gini Coefficient",
+    x = "Year",
+    y = "Income Gini Coefficient",
+    color = ""
+  ) +
+  theme_minimal(base_size = 14)
+
+
+library(tidyverse)
+
+# 1 Load the data
+df <- read_delim(
+  "/Users/rongxuanmah/Downloads/WID_Data_Metadata 13/WID_Metadata_24112025-050920.csv",
+  delim = ";",
+  skip = 10,
+  col_names = c("indicator", "year", "spain", "europe"),
+  trim_ws = TRUE
+)
+
+# 2 Convert year to integer
+df <- df %>%
+  mutate(year = as.integer(year))
+
+# 3 Reshape data for ggplot
+df_long <- df %>%
+  select(year, spain, europe) %>%
+  pivot_longer(
+    cols = c(spain, europe),
+    names_to = "region",
+    values_to = "value"
+  ) %>%
+  mutate(
+    region = recode(region,
+                    "spain" = "Spain",
+                    "europe" = "Europe")
+  )
+
+# 4 Plot (dots + connected lines)
+ggplot(df_long, aes(x = year, y = value, color = region)) +
+  geom_point(size = 2) +
+  geom_line() +
+  scale_color_manual(
+    values = c("Spain" = "red", "Europe" = "blue")
+  ) +
+  labs(
+    title = "Spain and Europe Wealth Gini Coefficient",
+    x = "Year",
+    y = "Wealth Gini Coefficient",
+    color = ""
+  ) +
+  theme_minimal(base_size = 14)
+
+library(tidyverse)
+
+# 1 Load the data
+df <- read_delim(
+  "/Users/rongxuanmah/Downloads/WID_Data_Metadata 11/WID_Metadata_24112025-050603.csv",
+  delim = ";",
+  skip = 10,
+  col_names = c("indicator", "year", "latin_america", "brazil"),
+  trim_ws = TRUE
+)
+
+# 2 Make sure year is integer
+df <- df %>%
+  mutate(year = as.integer(year))
+
+# 3 Reshape to long format for ggplot
+df_long <- df %>%
+  select(year, latin_america, brazil) %>%
+  pivot_longer(
+    cols = c(latin_america, brazil),
+    names_to = "region",
+    values_to = "value"
+  ) %>%
+  mutate(
+    region = recode(region,
+                    "brazil" = "Brazil",
+                    "latin_america" = "Latin America")
+  )
+
+# 4 Plot: dots + connected lines, red for Brazil, blue for Latin America
+ggplot(df_long, aes(x = year, y = value, color = region)) +
+  geom_point(size = 2) +
+  geom_line() +
+  scale_color_manual(
+    values = c("Brazil" = "red", "Latin America" = "blue")
+  ) +
+  labs(
+    title = "Brazil and Latin America Wealth Gini Coefficient",
+    x = "Year",
+    y = "Wealth Gini Coefficient",
+    color = ""
+  ) +
+  theme_minimal(base_size = 14)
+
+library(tidyverse)
+
+# 1 Load the data
+df <- read_delim(
+  "/Users/rongxuanmah/Downloads/WID_Data_Metadata 10/WID_Metadata_24112025-044730.csv",
+  delim = ";",
+  skip = 10,
+  col_names = c("indicator", "year", "latin_america", "brazil"),
+  trim_ws = TRUE
+)
+
+# 2 Make sure year is integer
+df <- df %>%
+  mutate(year = as.integer(year))
+
+# 3 Reshape to long format for ggplot
+df_long <- df %>%
+  select(year, latin_america, brazil) %>%
+  pivot_longer(
+    cols = c(latin_america, brazil),
+    names_to = "region",
+    values_to = "value"
+  ) %>%
+  mutate(
+    region = recode(region,
+                    "brazil" = "Brazil",
+                    "latin_america" = "Latin America")
+  )
+
+# 4 Plot: dots + connected lines, red for Brazil, blue for Latin America
+ggplot(df_long, aes(x = year, y = value, color = region)) +
+  geom_point(size = 2) +
+  geom_line() +
+  scale_color_manual(
+    values = c("Brazil" = "red", "Latin America" = "blue")
+  ) +
+  labs(
+    title = "Brazil and Latin America Income Gini Coefficient",
+    x = "Year",
+    y = "Income Gini Coefficient",
+    color = ""
+  ) +
+  theme_minimal(base_size = 14)
